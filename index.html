@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex Grid — see how a regular expression actually works</title>
+<meta name="description" content="Test regular expressions with live highlighting, a plain-English breakdown of every token, and a step-by-step backtracking animation.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACMUlEQVR4nO2WP2hTURTGf/e+NOaPwUptI9oi4qBFtDi4iIuDs2h1cuhSKILgEgdxcnBxNYuTDi6FDhHrJmLFQcQ6qehQLHVptUmML315ee/dexwiXfPyGihIzn7P97vf/e65VxX2F4VdLL2b4gOAAcAAoK8ASoFWva9L7URUa0BAAD8QxArZPRpUB8jaGD2SiisFWy1LOxR8X7g7U6RcGscPhdAIrmdRMRxJBKAVtAPh/FSeySMZAi/g9LEM507lCZohh0eGuHi2QBBKV4jEDhgj3Lo2ysf5E5RmDmGl48jslVE+z09yf+4gWiuky0ujdvIY5TKa6Qv7uH19jLHhFFag1bY8XNjkyWKN303TtceOMrBRDVlabvKrHpHLaDJphedblpab/FgPYvVJnAG/bSmXxvm0eJK19YBXyy5fvvu8fO+y9PQ4lQdHsTG8TeyAWPi21mb2zipXSyts1CKCUJi9t8rlmyt8+OoRme4hjD0HHK22m0VGyGY15YVNNKDTKdqB8MezOLkhnr9tUHktFPJO/0LobhkwgIJ83kHrziBSKCIj5LMarcD1LCmns8bEGERdHVCAEbgxfYCJYpqWb3n8oka1ETGkFFY6NrueBQRHq1jCsQEArBXmLo0wdWYvQT2k8qbBz3pEms4YBv7tuvu9TwQQp3oV7glAa8WjZ1Um3rm0fEvdNaQcRT++04lD6Gj6AhD7CIYLqe1raIz0RbwnABNnrCWo/+dLNgAYACStv87T5naJ4WscAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" type="image/png" href="data:image/png;base64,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">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">.*</span>
+      <div>
+        <h1>Regex Grid</h1>
+        <p class="tagline">Test a pattern, read it in plain English, then watch the engine backtrack.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="tester" role="tab" aria-selected="true">Tester</button>
+      <button class="tab" data-tab="animate" role="tab" aria-selected="false">Backtracking</button>
+      <button class="tab" data-tab="cheat" role="tab" aria-selected="false">Cheat Sheet</button>
+      <button class="tab" data-tab="library" role="tab" aria-selected="false">Common Patterns</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== TESTER ===================== -->
+  <section id="tab-tester" class="panel active">
+    <div class="card">
+      <label class="field-label" for="pattern">Pattern</label>
+      <div class="pattern-row">
+        <span class="slash" aria-hidden="true">/</span>
+        <input id="pattern" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+               value="(\w+)@([\w-]+)\.(\w+)" aria-label="Regular expression pattern">
+        <span class="slash" aria-hidden="true">/</span>
+        <div class="flags" id="flags" role="group" aria-label="Flags"></div>
+        <button class="btn ghost" id="copy-pattern" type="button">Copy</button>
+        <button class="btn ghost" id="share" type="button">Share link</button>
+      </div>
+      <p id="pattern-error" class="error" hidden></p>
+      <p class="hint" id="flag-hint"></p>
+
+      <label class="field-label" for="test-text">Test string</label>
+      <textarea id="test-text" rows="5" spellcheck="false">Contact ada@example.com or grace.hopper@navy.mil for details.
+Not an email: hello@world, @missing-user.com, trailing@dot.</textarea>
+
+      <div class="field-label">Matches <span id="match-count" class="badge"></span></div>
+      <div id="highlight" class="highlight" aria-live="polite"></div>
+      <div id="legend" class="legend"></div>
+      <div id="match-list" class="match-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Plain-English breakdown</h2>
+      <p class="hint">Tap or hover a chip to see which part of the pattern it explains.</p>
+      <div id="pattern-view" class="pattern-view" aria-hidden="true"></div>
+      <div id="tokens" class="tokens"></div>
+    </div>
+
+    <div class="card">
+      <h2>Replacement preview</h2>
+      <label class="field-label" for="replacement">Replace with <span class="hint-inline">($1, $2, $&amp;, $&lt;name&gt; supported)</span></label>
+      <input id="replacement" type="text" spellcheck="false" value="$1 at $2 dot $3">
+      <div class="field-label">Result</div>
+      <div id="replace-result" class="highlight"></div>
+      <button class="btn ghost" id="copy-replace" type="button">Copy result</button>
+    </div>
+  </section>
+
+  <!-- ===================== ANIMATION ===================== -->
+  <section id="tab-animate" class="panel">
+    <div class="card">
+      <h2>Watch the engine work</h2>
+      <p class="hint">A small backtracking engine runs your pattern against the test string, one step at a time.
+        Amber is where the engine is trying; red is a backtrack. Supported: literals, <code>.</code>, character
+        classes, <code>\d \w \s</code> (and negations), quantifiers <code>* + ? {n,m}</code> greedy and lazy,
+        anchors, alternation, and groups. Lookarounds and backreferences are explained in the breakdown but not animated.</p>
+      <div class="preset-row">
+        <button class="btn" id="preset-catastrophic" type="button">▶ Catastrophic backtracking demo</button>
+        <button class="btn ghost" id="preset-linear" type="button">Same text, safe pattern</button>
+        <button class="btn ghost" id="run-anim" type="button">Run current pattern</button>
+      </div>
+      <p id="anim-note" class="hint"></p>
+
+      <div class="field-label">Pattern</div>
+      <div id="anim-pattern" class="pattern-view"></div>
+      <div class="field-label">Text <span id="anim-pos" class="badge"></span></div>
+      <div id="anim-text" class="anim-text"></div>
+      <p id="anim-message" class="anim-message" aria-live="polite"></p>
+
+      <div class="controls">
+        <button class="btn ghost" id="anim-reset" type="button" aria-label="Back to start">⏮</button>
+        <button class="btn ghost" id="anim-back" type="button" aria-label="Previous step">◀</button>
+        <button class="btn" id="anim-play" type="button">Play</button>
+        <button class="btn ghost" id="anim-fwd" type="button" aria-label="Next step">▶</button>
+        <button class="btn ghost" id="anim-end" type="button" aria-label="Skip to end">⏭</button>
+        <label class="speed">Speed
+          <input id="anim-speed" type="range" min="1" max="30" value="6">
+        </label>
+      </div>
+      <input id="anim-slider" type="range" min="0" max="0" value="0" aria-label="Step scrubber">
+      <p class="hint" id="anim-counter"></p>
+    </div>
+  </section>
+
+  <!-- ===================== CHEAT SHEET ===================== -->
+  <section id="tab-cheat" class="panel">
+    <div class="card">
+      <h2>Cheat sheet</h2>
+      <input id="cheat-search" type="search" placeholder="Search syntax… (try: lookahead, digit, lazy)" aria-label="Search cheat sheet">
+      <div id="cheat-list" class="cheat-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== LIBRARY ===================== -->
+  <section id="tab-library" class="panel">
+    <div class="card">
+      <h2>Common patterns</h2>
+      <p class="hint">Everyday patterns with an honest account of what they miss. Load one into the tester to poke at it.</p>
+      <div id="library-list" class="library-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Regex Grid · part of 718labs · everything runs locally in your browser — nothing is uploaded.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

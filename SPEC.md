@@ -22,6 +22,7 @@ Regex tester that explains itself: test a pattern, read it in plain English, wat
 ## Tech constraints
 - Static site, vanilla JS, no build step, zero external requests.
 - Deploy: GitHub Pages from `main` root under 718labs; relative paths only.
+- Asset cache-busting: `index.html` loads `style.css` and `app.js` with a shared `?v=YYYYMMDD-<short-sha>` query (currently `?v=20261223-09665d3`). **Bump that version in `index.html` whenever `style.css` or `app.js` changes**, so browsers never serve stale CSS/JS.
 
 ## Monetization stance
 Free tool. No paid layer planned; part of Grid-suite distribution.
